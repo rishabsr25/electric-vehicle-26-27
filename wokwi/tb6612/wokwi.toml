@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+firmware = "../../firmware/RPI_PICO2_W-20260824-v1.29.0.uf2"
+
+[[chip]]
+name = "tb6612"
+binary = "chips/tb6612.chip.wasm"

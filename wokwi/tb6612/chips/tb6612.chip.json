@@ -1,0 +1,22 @@
+{
+  "name": "TB6612",
+  "author": "Rishab",
+  "pins": [
+    "GND_L",
+    "PWMB",
+    "BIN2",
+    "BIN1",
+    "STBY",
+    "AIN1",
+    "AIN2",
+    "PWMA",
+    "VM",
+    "VCC",
+    "GND_R1",
+    "AO1",
+    "AO2",
+    "BO1",
+    "BO2",
+    "GND_R2"
+  ]
+}

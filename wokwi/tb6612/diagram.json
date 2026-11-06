@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "author": "Rishab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 140,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-pi-pico-2w",
+      "id": "pico",
+      "top": 40,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "chip-tb6612",
+      "id": "drv",
+      "top": 40,
+      "left": 20,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "text": "Top holes a-e are your left side. Bottom holes f-j are your right side. Column number is your row number."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "usb",
+      "top": 30,
+      "left": 0,
+      "attrs": {
+        "text": "USB is column 30. The red module is columns 1-8, pins in e and f, same as the photo."
+      }
+    }
+  ],
+  "connections": [
+    ["pico:GP15", "bb1:11t.e", "", ["$bb"]],
+    ["pico:GP14", "bb1:12t.e", "", ["$bb"]],
+    ["pico:GND.4", "bb1:13t.e", "", ["$bb"]],
+    ["pico:GP13", "bb1:14t.e", "", ["$bb"]],
+    ["pico:GP12", "bb1:15t.e", "", ["$bb"]],
+    ["pico:GP11", "bb1:16t.e", "", ["$bb"]],
+    ["pico:GP10", "bb1:17t.e", "", ["$bb"]],
+    ["pico:GND.3", "bb1:18t.e", "", ["$bb"]],
+    ["pico:GP9", "bb1:19t.e", "", ["$bb"]],
+    ["pico:GP8", "bb1:20t.e", "", ["$bb"]],
+    ["pico:GP7", "bb1:21t.e", "", ["$bb"]],
+    ["pico:GP6", "bb1:22t.e", "", ["$bb"]],
+    ["pico:GND.2", "bb1:23t.e", "", ["$bb"]],
+    ["pico:GP5", "bb1:24t.e", "", ["$bb"]],
+    ["pico:GP4", "bb1:25t.e", "", ["$bb"]],
+    ["pico:GP3", "bb1:26t.e", "", ["$bb"]],
+    ["pico:GP2", "bb1:27t.e", "", ["$bb"]],
+    ["pico:GND.1", "bb1:28t.e", "", ["$bb"]],
+    ["pico:GP1", "bb1:29t.e", "", ["$bb"]],
+    ["pico:GP0", "bb1:30t.e", "", ["$bb"]],
+    ["pico:GP16", "bb1:11b.f", "", ["$bb"]],
+    ["pico:GP17", "bb1:12b.f", "", ["$bb"]],
+    ["pico:GND.5", "bb1:13b.f", "", ["$bb"]],
+    ["pico:GP18", "bb1:14b.f", "", ["$bb"]],
+    ["pico:GP19", "bb1:15b.f", "", ["$bb"]],
+    ["pico:GP20", "bb1:16b.f", "", ["$bb"]],
+    ["pico:GP21", "bb1:17b.f", "", ["$bb"]],
+    ["pico:GND.6", "bb1:18b.f", "", ["$bb"]],
+    ["pico:GP22", "bb1:19b.f", "", ["$bb"]],
+    ["pico:GP26", "bb1:21b.f", "", ["$bb"]],
+    ["pico:GP27", "bb1:22b.f", "", ["$bb"]],
+    ["pico:GND.7", "bb1:23b.f", "", ["$bb"]],
+    ["pico:GP28", "bb1:24b.f", "", ["$bb"]],
+    ["pico:3V3", "bb1:26b.f", "", ["$bb"]],
+    ["pico:GND.8", "bb1:28b.f", "", ["$bb"]],
+    ["pico:VSYS", "bb1:29b.f", "", ["$bb"]],
+    ["pico:VBUS", "bb1:30b.f", "", ["$bb"]],
+    ["drv:PWMA", "bb1:1t.e", "", ["$bb"]],
+    ["drv:AIN2", "bb1:2t.e", "", ["$bb"]],
+    ["drv:AIN1", "bb1:3t.e", "", ["$bb"]],
+    ["drv:STBY", "bb1:4t.e", "", ["$bb"]],
+    ["drv:BIN1", "bb1:5t.e", "", ["$bb"]],
+    ["drv:BIN2", "bb1:6t.e", "", ["$bb"]],
+    ["drv:PWMB", "bb1:7t.e", "", ["$bb"]],
+    ["drv:GND_L", "bb1:8t.e", "", ["$bb"]],
+    ["drv:VM", "bb1:1b.f", "", ["$bb"]],
+    ["drv:VCC", "bb1:2b.f", "", ["$bb"]],
+    ["drv:GND_R1", "bb1:3b.f", "", ["$bb"]],
+    ["drv:AO1", "bb1:4b.f", "", ["$bb"]],
+    ["drv:AO2", "bb1:5b.f", "", ["$bb"]],
+    ["drv:BO1", "bb1:6b.f", "", ["$bb"]],
+    ["drv:BO2", "bb1:7b.f", "", ["$bb"]],
+    ["drv:GND_R2", "bb1:8b.f", "", ["$bb"]],
+    ["bb1:1t.a", "bb1:25t.a", "purple", []],
+    ["bb1:2t.a", "bb1:26t.a", "blue", []],
+    ["bb1:3t.a", "bb1:27t.a", "green", []],
+    ["bb1:4t.a", "bb1:24t.a", "orange", []],
+    ["bb1:5t.a", "bb1:22t.a", "gold", []],
+    ["bb1:6t.a", "bb1:21t.a", "brown", []],
+    ["bb1:7t.a", "bb1:20t.a", "gray", []],
+    ["bb1:8t.a", "bb1:28t.a", "black", []],
+    ["bb1:2b.j", "bb1:26b.j", "red", []]
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "author": "Rishab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": -20,
+      "left": 280,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "batPlus",
+      "top": 40,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "batMinus",
+      "top": 120,
+      "left": 48,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -70,
+      "left": 0,
+      "attrs": {
+        "text": "Buck as it sits in the photo. Inductor 4R7 is the output end, toward row 30."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "vinLbl",
+      "top": 10,
+      "left": 0,
+      "attrs": {
+        "text": "Row 4, holes a-e: VIN on the top, which is IN+ on the back. Battery red goes in hole a."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "gndLbl",
+      "top": 90,
+      "left": 0,
+      "attrs": {
+        "text": "Row 4, holes f-j: GND beside VIN, which is IN- on the back. Battery black goes in hole j."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "voutLbl",
+      "top": 200,
+      "left": 0,
+      "attrs": {
+        "text": "Row 11, holes a-e: VOUT, which is OUT+ on the back. Meter red goes in hole a."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "outmLbl",
+      "top": 250,
+      "left": 0,
+      "attrs": {
+        "text": "Row 11, holes f-j: OUT- on the back. Meter black goes in hole j."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "padLbl",
+      "top": 320,
+      "left": 0,
+      "attrs": {
+        "text": "Back pads are 12V, 9V, 5V, 4.2V, 3.3V. The solder blob picks the voltage. Pico needs the 5V blob."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "meterLbl",
+      "top": 360,
+      "left": 0,
+      "attrs": {
+        "text": "Meter on OUT+ and OUT- before the battery is connected. A good 5V pad reads about 5.0 V."
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "laterLbl",
+      "top": 400,
+      "left": 0,
+      "attrs": {
+        "text": "Leave both red rails empty. OUT+ stays off the Pico until that 5.0 V reading is steady."
+      }
+    }
+  ],
+  "connections": [
+    ["batPlus:VCC", "bb1:4t.a", "red", []],
+    ["bb1:4t.a", "bb1:4t.e", "red", []],
+    ["batMinus:GND", "bb1:4b.j", "black", []],
+    ["bb1:4b.f", "bb1:4b.j", "black", []],
+    ["bb1:11t.a", "bb1:11t.e", "red", []],
+    ["bb1:11b.f", "bb1:11b.j", "black", []]
+  ]
+}
