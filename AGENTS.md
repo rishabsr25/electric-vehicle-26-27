@@ -64,6 +64,7 @@ Goal for the first full milestone: drive 5 m straight and stop within a few cm, 
 ## Build status
 - Lego chassis built with motors, Pico on a breadboard, battery holder mid-car, pusher about 10 cm wide (plan to narrow to about 8 cm).
 - Measured car weight: 709 g.
+- Breadboard lettering is mirrored against the Wokwi diagram: his A1 is the diagram's J1. The + and − rails on his board are flipped relative to the diagram.
 - Still to do: confirm gear direction (motor drives the large gear), check rear axle alignment, add a low rear Measurement Point rod, add 7 mm sleeves on the pusher tips, brace the frame, clamp motors, tie down wires, move to a perfboard.
 
 ## Open items

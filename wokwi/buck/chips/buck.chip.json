@@ -1,0 +1,5 @@
+{
+  "name": "Buck",
+  "author": "Rishab",
+  "pins": ["IN+", "OUT+", "OUT-", "IN-"]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Diode",
+  "author": "Rishab",
+  "pins": ["PLAIN", "BAND", "", ""]
+}
