@@ -1,0 +1,12 @@
+# Practice run. Edit these three numbers, then run:
+#   python tools/send_run.py
+# The Pico reboots and waits. Press the button, then let go, to start.
+# Speed is the same both ways: (forward_m + back_m) / time_s.
+# 7.5 m out and 1.5 m back in 18 s is 0.5 m/s.
+# forward_m is where the pusher should be. The rear stops 22 cm short of it.
+
+forward_m 10
+back_m 2.5
+time_s 15
+
+#run this: python tools/send_run.py
