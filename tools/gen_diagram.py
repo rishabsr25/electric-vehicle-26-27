@@ -73,6 +73,41 @@ LAYOUT = {
         "top": -50,
         "rotate": 0,
     },
+    # Six-pin plug. Left side top to bottom matches the photo:
+    # M+ red, M- black, GND green, VCC blue, A yellow, B white.
+    # https://docs.wokwi.com/chips-api/chip-json
+    # Wokwi has no motor. These boxes do not turn.
+    # https://docs.wokwi.com/getting-started/supported-hardware
+    "motor_a": {
+        "type": "chip-motor",
+        "left": 560,
+        "top": 280,
+        "rotate": 0,
+    },
+    "motor_b": {
+        "type": "chip-motor",
+        "left": 560,
+        "top": 520,
+        "rotate": 0,
+    },
+    # No Wokwi battery part. https://docs.wokwi.com/parts/wokwi-battery
+    # was 404 on 2026-11-21. This box does not make a voltage.
+    # https://docs.wokwi.com/chips-api/chip-json
+    "bat": {
+        "type": "chip-battery",
+        "left": 320,
+        "top": -280,
+        "rotate": 0,
+    },
+    # https://docs.wokwi.com/parts/wokwi-pushbutton
+    # Pins 1.l and 2.l are the two contacts. They connect only while pressed.
+    "pwr": {
+        "type": "wokwi-pushbutton",
+        "left": 470,
+        "top": -250,
+        "rotate": 0,
+        "attrs": {"color": "green", "label": "power", "bounce": "0", "key": "p"},
+    },
 }
 
 # wokwi-text: https://docs.wokwi.com/parts/wokwi-text
@@ -94,6 +129,21 @@ LABELS = {
         "left": 500,
         "top": 160,
         "text": "bb2: plain end in c8, band in c12. Band goes to VSYS.",
+    },
+    "note_motor_a": {
+        "left": 760,
+        "top": 280,
+        "text": "Left motor A on bb2 a16-a21. That is your j16-j21. red AO1, black AO2, green GND, blue 3V3, yellow GP10, white GP11.",
+    },
+    "note_motor_b": {
+        "left": 760,
+        "top": 520,
+        "text": "Right motor B on bb2 f16-f21. That is your e16-e21. red BO1, black BO2, green GND, blue 3V3, yellow GP12, white GP13.",
+    },
+    "note_power": {
+        "left": 470,
+        "top": -330,
+        "text": "Battery + goes straight to buck IN+. Button side 1 is GP27, side 2 is GND. Press and release starts the run.",
     },
 }
 
@@ -238,6 +288,56 @@ def expected_connections():
         "black",
         ["h110", "v120", "*", "h20"],
     ])
+    # Battery stays connected. The button is a signal, so the Pico
+    # stays on after the finger comes off the button.
+    connections.append(["bat:+", "buck:IN+", "red", ["h20", "v90", "*", "h-10"]])
+    connections.append(["bat:-", "buck:IN-", "black", ["h90", "v70", "*", "h40"]])
+    button = config.SIGNALS["button"]
+    button_gnd = config.SIGNALS["button_gnd"]
+    if button not in config.WOKWI_PICO_PINS or button_gnd not in config.WOKWI_PICO_PINS:
+        raise SystemExit(f"{button} or {button_gnd} is not a documented Pico pin")
+    connections.append(["pico:" + button, "pwr:1.l", "green", ["h-60", "v160", "*", "h-60"]])
+    connections.append(["pico:" + button_gnd, "pwr:2.l", "black", ["h-80", "v180", "*", "h-80"]])
+    # Right breadboard. Column a (his j) and column f (his e) are
+    # different strips, so the two plugs do not short. Rows 16-21
+    # stay clear of the diode in column c, rows 8 and 12.
+    # Blue is 3V3(OUT). Do not land it on the buck's 5 V.
+    motors = [
+        ("motor_a", "a", 160, [
+            ("M+", "red", "drv:AO1"),
+            ("M-", "black", "drv:AO2"),
+            ("GND", "green", "pico:gnd_header"),
+            ("VCC", "blue", "pico:tb6612_vcc"),
+            ("A", "yellow", "pico:encoder_a_a"),
+            ("B", "white", "pico:encoder_a_b"),
+        ]),
+        ("motor_b", "f", 244, [
+            ("M+", "red", "drv:BO1"),
+            ("M-", "black", "drv:BO2"),
+            ("GND", "green", "pico:gnd_header"),
+            ("VCC", "blue", "pico:tb6612_vcc"),
+            ("A", "yellow", "pico:encoder_b_a"),
+            ("B", "white", "pico:encoder_b_b"),
+        ]),
+    ]
+    for part_id, letter, lane0, wires in motors:
+        for index, (pin, color, target) in enumerate(wires):
+            connections.append([
+                f"{part_id}:{pin}",
+                hole(16 + index, letter, "bb2"),
+                "",
+                ["$bb"],
+            ])
+            if target.startswith("pico:"):
+                signal = target.split(":", 1)[1]
+                end_pin = config.SIGNALS[signal]
+                if end_pin not in config.WOKWI_PICO_PINS:
+                    raise SystemExit(f"{end_pin} is not a documented Pico pin")
+                end = f"pico:{end_pin}"
+            else:
+                end = target
+            step = f"h{lane0 + index * 12}"
+            connections.append([end, f"{part_id}:{pin}", color, [step, "v240", "*", step]])
     return connections
 
 
@@ -250,7 +350,7 @@ def build():
             "left": slot["left"],
             "top": slot["top"],
             "rotate": slot["rotate"],
-            "attrs": {},
+            "attrs": slot.get("attrs", {}),
         })
     for part_id, label in LABELS.items():
         parts.append({
@@ -272,9 +372,12 @@ def build():
 def main():
     OUT.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT}")
-    print("bb2 is the empty breadboard to the right of bb1.")
+    print("bb2 is the breadboard to the right of bb1. Both motor plugs land on it.")
     print("Buck breakout is further right. IN+ top-left, IN- top-right, OUT+ bottom-left, OUT- bottom-right.")
+    print("Battery + goes straight to buck IN+. Button: one side GP27, other side GND.7.")
     print("Diode on bb2: plain end hole c8, band end hole c12. Band wire goes to VSYS.")
+    print("Left motor A: bb2 a16-a21 (your j16-j21). red AO1, black AO2, green GND, blue 3V3, yellow GP10, white GP11.")
+    print("Right motor B: bb2 f16-f21 (your e16-e21). red BO1, black BO2, green GND, blue 3V3, yellow GP12, white GP13.")
     print("Pico GP0 is hole h1. Pico 3V3 is hole d5. Pico pin 3 GND is hole h3.")
     print("TB6612 top pin row is photo row 22. PWMA is b22. VCC is g23.")
     print("I could not open the Wokwi editor, so the picture may need a drag.")

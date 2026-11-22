@@ -18,6 +18,9 @@ ALLOWED_TYPES = {
     "chip-tb6612",
     "chip-buck",
     "chip-diode",
+    "chip-motor",
+    "chip-battery",
+    "wokwi-pushbutton",
     "wokwi-text",
 }
 

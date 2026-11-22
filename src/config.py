@@ -16,8 +16,13 @@ SIGNALS = {
     "encoder_a_b": "GP11",
     "encoder_b_a": "GP12",
     "encoder_b_b": "GP13",
-    "imu_sda": "GP14",
-    "imu_scl": "GP15",
+    # I2C0. GP16 is SDA and GP17 is SCL on this bus.
+    "imu_sda": "GP16",
+    "imu_scl": "GP17",
+    # Start button. GP27 is also ADC1, used here as a normal digital input.
+    # The other side of the button goes to GND.7, the ground next to GP27.
+    "button": "GP27",
+    "button_gnd": "GND.7",
     "tb6612_vcc": "3V3",
     "vsys": "VSYS",
     "gnd_by_vsys": "GND.8",

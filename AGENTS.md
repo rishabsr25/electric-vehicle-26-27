@@ -36,7 +36,8 @@ Rules reminder: the control program must be team-written and no AI help is allow
 | Motor B: BIN1, BIN2, PWMB | GP6, GP7, GP8 |
 | Encoder A (A, B channels) | GP10, GP11 |
 | Encoder B (A, B channels) | GP12, GP13 |
-| IMU I2C1 (SDA, SCL) | GP14, GP15 |
+| IMU I2C0 (SDA, SCL) | GP16, GP17 |
+| Start button (other side to GND) | GP27 |
 | TB6612 VCC | 3V3(OUT) |
 | PWM frequency | 20 kHz |
 

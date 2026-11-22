@@ -52,6 +52,43 @@
       "attrs": {}
     },
     {
+      "id": "motor_a",
+      "type": "chip-motor",
+      "left": 560,
+      "top": 280,
+      "rotate": 0,
+      "attrs": {}
+    },
+    {
+      "id": "motor_b",
+      "type": "chip-motor",
+      "left": 560,
+      "top": 520,
+      "rotate": 0,
+      "attrs": {}
+    },
+    {
+      "id": "bat",
+      "type": "chip-battery",
+      "left": 320,
+      "top": -280,
+      "rotate": 0,
+      "attrs": {}
+    },
+    {
+      "id": "pwr",
+      "type": "wokwi-pushbutton",
+      "left": 470,
+      "top": -250,
+      "rotate": 0,
+      "attrs": {
+        "color": "green",
+        "label": "power",
+        "bounce": "0",
+        "key": "p"
+      }
+    },
+    {
       "id": "note_j1",
       "type": "wokwi-text",
       "left": -100,
@@ -76,6 +113,33 @@
       "top": 160,
       "attrs": {
         "text": "bb2: plain end in c8, band in c12. Band goes to VSYS."
+      }
+    },
+    {
+      "id": "note_motor_a",
+      "type": "wokwi-text",
+      "left": 760,
+      "top": 280,
+      "attrs": {
+        "text": "Left motor A on bb2 a16-a21. That is your j16-j21. red AO1, black AO2, green GND, blue 3V3, yellow GP10, white GP11."
+      }
+    },
+    {
+      "id": "note_motor_b",
+      "type": "wokwi-text",
+      "left": 760,
+      "top": 520,
+      "attrs": {
+        "text": "Right motor B on bb2 f16-f21. That is your e16-e21. red BO1, black BO2, green GND, blue 3V3, yellow GP12, white GP13."
+      }
+    },
+    {
+      "id": "note_power",
+      "type": "wokwi-text",
+      "left": 470,
+      "top": -330,
+      "attrs": {
+        "text": "Battery + goes straight to buck IN+. Button side 1 is GP27, side 2 is GND. Press and release starts the run."
       }
     }
   ],
@@ -650,6 +714,278 @@
         "v120",
         "*",
         "h20"
+      ]
+    ],
+    [
+      "bat:+",
+      "buck:IN+",
+      "red",
+      [
+        "h20",
+        "v90",
+        "*",
+        "h-10"
+      ]
+    ],
+    [
+      "bat:-",
+      "buck:IN-",
+      "black",
+      [
+        "h90",
+        "v70",
+        "*",
+        "h40"
+      ]
+    ],
+    [
+      "pico:GP27",
+      "pwr:1.l",
+      "green",
+      [
+        "h-60",
+        "v160",
+        "*",
+        "h-60"
+      ]
+    ],
+    [
+      "pico:GND.7",
+      "pwr:2.l",
+      "black",
+      [
+        "h-80",
+        "v180",
+        "*",
+        "h-80"
+      ]
+    ],
+    [
+      "motor_a:M+",
+      "bb2:16t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "drv:AO1",
+      "motor_a:M+",
+      "red",
+      [
+        "h160",
+        "v240",
+        "*",
+        "h160"
+      ]
+    ],
+    [
+      "motor_a:M-",
+      "bb2:17t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "drv:AO2",
+      "motor_a:M-",
+      "black",
+      [
+        "h172",
+        "v240",
+        "*",
+        "h172"
+      ]
+    ],
+    [
+      "motor_a:GND",
+      "bb2:18t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GND.1",
+      "motor_a:GND",
+      "green",
+      [
+        "h184",
+        "v240",
+        "*",
+        "h184"
+      ]
+    ],
+    [
+      "motor_a:VCC",
+      "bb2:19t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:3V3",
+      "motor_a:VCC",
+      "blue",
+      [
+        "h196",
+        "v240",
+        "*",
+        "h196"
+      ]
+    ],
+    [
+      "motor_a:A",
+      "bb2:20t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GP10",
+      "motor_a:A",
+      "yellow",
+      [
+        "h208",
+        "v240",
+        "*",
+        "h208"
+      ]
+    ],
+    [
+      "motor_a:B",
+      "bb2:21t.a",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GP11",
+      "motor_a:B",
+      "white",
+      [
+        "h220",
+        "v240",
+        "*",
+        "h220"
+      ]
+    ],
+    [
+      "motor_b:M+",
+      "bb2:16b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "drv:BO1",
+      "motor_b:M+",
+      "red",
+      [
+        "h244",
+        "v240",
+        "*",
+        "h244"
+      ]
+    ],
+    [
+      "motor_b:M-",
+      "bb2:17b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "drv:BO2",
+      "motor_b:M-",
+      "black",
+      [
+        "h256",
+        "v240",
+        "*",
+        "h256"
+      ]
+    ],
+    [
+      "motor_b:GND",
+      "bb2:18b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GND.1",
+      "motor_b:GND",
+      "green",
+      [
+        "h268",
+        "v240",
+        "*",
+        "h268"
+      ]
+    ],
+    [
+      "motor_b:VCC",
+      "bb2:19b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:3V3",
+      "motor_b:VCC",
+      "blue",
+      [
+        "h280",
+        "v240",
+        "*",
+        "h280"
+      ]
+    ],
+    [
+      "motor_b:A",
+      "bb2:20b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GP12",
+      "motor_b:A",
+      "yellow",
+      [
+        "h292",
+        "v240",
+        "*",
+        "h292"
+      ]
+    ],
+    [
+      "motor_b:B",
+      "bb2:21b.f",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "pico:GP13",
+      "motor_b:B",
+      "white",
+      [
+        "h304",
+        "v240",
+        "*",
+        "h304"
       ]
     ]
   ]

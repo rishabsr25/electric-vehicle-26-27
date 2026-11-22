@@ -1,0 +1,5 @@
+{
+  "name": "Motor",
+  "author": "Rishab",
+  "pins": ["M+", "M-", "GND", "VCC", "A", "B", "", "", "", "", "", ""]
+}

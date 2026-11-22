@@ -13,3 +13,11 @@ binary = "wokwi/buck/chips/buck.chip.wasm"
 [[chip]]
 name = "diode"
 binary = "wokwi/diode/chips/diode.chip.wasm"
+
+[[chip]]
+name = "motor"
+binary = "wokwi/motor/chips/motor.chip.wasm"
+
+[[chip]]
+name = "battery"
+binary = "wokwi/battery/chips/battery.chip.wasm"
